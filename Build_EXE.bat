@@ -19,7 +19,7 @@ echo Using: %PY%
 
 echo [2/5] Installing required packages...
 %PY% -m pip install --upgrade pip > build_log.txt 2>&1
-%PY% -m pip install pywebview pyinstaller >> build_log.txt 2>&1
+%PY% -m pip install pywebview pyinstaller pystray pillow >> build_log.txt 2>&1
 if errorlevel 1 (
   echo [ERROR] pip install failed. Check build_log.txt
   pause
@@ -32,7 +32,7 @@ if exist dist rmdir /s /q dist
 if exist WhoOptimize.spec del /q WhoOptimize.spec
 
 echo [4/5] Building WhoOptimize (onedir, noupx, version metadata)...
-%PY% -m PyInstaller --noconfirm --clean --onedir --windowed --noupx --uac-admin --name "WhoOptimize" --icon "app.ico" --version-file "version_info.txt" --add-data "ui;ui" --add-data "tweaks_db.json;." --add-data "app.ico;." --collect-all webview --collect-all pythonnet --collect-all clr_loader --hidden-import clr "WhoOptimize.pyw" >> build_log.txt 2>&1
+%PY% -m PyInstaller --noconfirm --clean --onedir --windowed --noupx --uac-admin --name "WhoOptimize" --icon "app.ico" --version-file "version_info.txt" --add-data "ui;ui" --add-data "tweaks_db.json;." --add-data "app.ico;." --collect-all webview --collect-all pythonnet --collect-all clr_loader --collect-all pystray --hidden-import clr --hidden-import pystray._win32 "WhoOptimize.pyw" >> build_log.txt 2>&1
 if errorlevel 1 (
   echo [ERROR] PyInstaller failed. Check build_log.txt
   pause
