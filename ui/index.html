@@ -6324,16 +6324,64 @@ setTimeout(() => { if (!appSettingsLoaded) loadSettings(); }, 1200);
 
 
 /* window-resize-handles-js */
-document.addEventListener("mousedown", (e) => {
-  const el = e.target && e.target.closest ? e.target.closest(".rz-handle") : null;
-  if (!el || e.button !== 0) return;
-  const edge = el.getAttribute("data-edge");
-  if (edge && isNative && window.pywebview && window.pywebview.api && window.pywebview.api.win_start_resize) {
-    e.preventDefault();
-    window.pywebview.api.win_start_resize(edge);
-  }
-}, true);
+(function() {
+  let rz = null;
+  let rafPending = false;
+  let lastEv = null;
+  const MIN_W = 920, MIN_H = 600;
 
+  function applyResize() {
+    rafPending = false;
+    if (!rz || !lastEv) return;
+    const dpr = window.devicePixelRatio || 1;
+    const dx = Math.round((lastEv.screenX - rz.sx) * dpr);
+    const dy = Math.round((lastEv.screenY - rz.sy) * dpr);
+    let x = rz.x, y = rz.y, w = rz.w, h = rz.h;
+    const edge = rz.edge;
+
+    if (edge.includes("e")) w = Math.max(MIN_W, rz.w + dx);
+    if (edge.includes("s")) h = Math.max(MIN_H, rz.h + dy);
+    if (edge.includes("w")) {
+      const nw = Math.max(MIN_W, rz.w - dx);
+      x = rz.x + (rz.w - nw);
+      w = nw;
+    }
+    if (edge.includes("n")) {
+      const nh = Math.max(MIN_H, rz.h - dy);
+      y = rz.y + (rz.h - nh);
+      h = nh;
+    }
+    if (isNative && window.pywebview && window.pywebview.api && window.pywebview.api.win_set_bounds) {
+      window.pywebview.api.win_set_bounds(x, y, w, h);
+    }
+  }
+
+  document.addEventListener("mousedown", async (e) => {
+    const el = e.target && e.target.closest ? e.target.closest(".rz-handle") : null;
+    if (!el || e.button !== 0) return;
+    const edge = el.getAttribute("data-edge");
+    if (!edge || !isNative || !window.pywebview || !window.pywebview.api || !window.pywebview.api.win_get_bounds) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const b = await window.pywebview.api.win_get_bounds();
+    if (!b || !b.ok) return;
+    rz = { edge, sx: e.screenX, sy: e.screenY, x: b.x, y: b.y, w: b.w, h: b.h };
+  }, true);
+
+  window.addEventListener("mousemove", (e) => {
+    if (!rz) return;
+    lastEv = e;
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(applyResize);
+    }
+  }, true);
+
+  window.addEventListener("mouseup", () => {
+    rz = null;
+    lastEv = null;
+  }, true);
+})();
 </script>
 
 <div class="rz-handle rz-n"  data-edge="n"></div>
