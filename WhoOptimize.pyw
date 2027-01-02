@@ -1055,6 +1055,88 @@ class GlassAPI:
         except Exception as e:
             return {"ok": False, "message": str(e)}
 
+    def get_settings(self):
+        s = _load_settings()
+        s["version"] = APP_VERSION
+        return s
+
+    def save_settings(self, patch):
+        s = _load_settings()
+        if isinstance(patch, dict):
+            for k in DEFAULT_SETTINGS:
+                if k in patch:
+                    s[k] = bool(patch[k])
+        _save_settings(s)
+        _set_windows_autostart(s["auto_start"], s["start_minimized"])
+        return {"ok": True, "settings": s}
+
+    def check_update(self):
+        import urllib.request
+        cur = APP_VERSION
+        if not IS_WINDOWS:
+            return {"ok": True, "current": cur, "latest": cur, "has_update": False, "url": "", "notes": ""}
+        try:
+            req = urllib.request.Request(GITHUB_RELEASES_API, headers={"User-Agent": f"WhoOptimize/{cur}"})
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            tag = str(data.get("tag_name") or "").strip()
+            latest = tag.lstrip("vV") or cur
+            has_upd = _parse_ver(latest) > _parse_ver(cur)
+            dl_url = ""
+            for a in data.get("assets") or []:
+                nm = str(a.get("name") or "").lower()
+                if nm.endswith(".exe") and "setup" in nm:
+                    dl_url = a.get("browser_download_url") or ""
+                    break
+            if not dl_url:
+                for a in data.get("assets") or []:
+                    if str(a.get("name") or "").lower().endswith(".exe"):
+                        dl_url = a.get("browser_download_url") or ""
+                        break
+            if not dl_url:
+                dl_url = data.get("html_url") or "https://github.com/driverrrrrr/WhoOptimize/releases/latest"
+            notes = str(data.get("body") or "").strip()
+            return {"ok": True, "current": cur, "latest": latest, "has_update": has_upd, "url": dl_url, "notes": notes}
+        except Exception as e:
+            return {"ok": False, "current": cur, "latest": cur, "has_update": False, "error": str(e)}
+
+    def install_update(self, download_url: str):
+        url = (download_url or "").strip()
+        if not url.startswith("https://"):
+            return {"ok": False, "error": "Недопустимая ссылка"}
+        if not IS_WINDOWS:
+            return {"ok": True}
+        if not url.lower().endswith(".exe"):
+            import webbrowser
+            webbrowser.open(url)
+            return {"ok": True, "opened_browser": True}
+        try:
+            import urllib.request, tempfile
+            dst = Path(tempfile.gettempdir()) / "WhoOptimize_Setup.exe"
+            req = urllib.request.Request(url, headers={"User-Agent": f"WhoOptimize/{APP_VERSION}"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                dst.write_bytes(resp.read())
+            subprocess.Popen([str(dst)])
+            if _WINDOW is not None:
+                try:
+                    _WINDOW.destroy()
+                except Exception:
+                    pass
+            return {"ok": True, "path": str(dst)}
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
+
+    def open_external_url(self, url: str):
+        u = (url or "").strip()
+        if not u.startswith(("https://", "http://")):
+            return {"ok": False, "error": "Недопустимая ссылка"}
+        try:
+            import webbrowser
+            webbrowser.open(u)
+            return {"ok": True}
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
+
     def export_reg_file(self, tweak_ids, reg_text: str):
         out_dir = Path.home() / "Desktop" if (Path.home() / "Desktop").exists() else APP_DIR
         fname = f"WhoOptimize_{datetime.now().strftime('%Y%m%d_%H%M%S')}.reg"
@@ -1225,6 +1307,109 @@ class GlassAPI:
             return {"ok": False, "error": str(e)}
 
 
+
+APP_VERSION = "2.0"
+GITHUB_RELEASES_API = "https://api.github.com/repos/driverrrrrr/WhoOptimize/releases/latest"
+
+def _settings_path() -> Path:
+    if IS_WINDOWS:
+        d = Path(os.environ.get("APPDATA", str(Path.home()))) / "WhoOptimize"
+    else:
+        d = APP_DIR
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        return APP_DIR / "settings.json"
+    return d / "settings.json"
+
+DEFAULT_SETTINGS = {
+    "auto_start": False,
+    "start_minimized": False,
+    "keep_in_tray": False,
+    "notify_updates": True,
+}
+
+def _load_settings() -> dict:
+    s = dict(DEFAULT_SETTINGS)
+    p = _settings_path()
+    try:
+        if p.exists():
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                for k in DEFAULT_SETTINGS:
+                    if k in data:
+                        s[k] = bool(data[k])
+    except Exception:
+        pass
+    return s
+
+def _save_settings(s: dict):
+    try:
+        _settings_path().write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+def _set_windows_autostart(enable: bool, start_minimized: bool = False):
+    if not IS_WINDOWS:
+        return
+    import winreg
+    run_path = r"Software\Microsoft\Windows\CurrentVersion\Run"
+    exe = sys.executable if getattr(sys, "frozen", False) else f'"{sys.executable}" "{Path(__file__).resolve()}"'
+    if getattr(sys, "frozen", False):
+        cmd = f'"{exe}"' + (" --minimized" if start_minimized else "")
+    else:
+        cmd = exe + (" --minimized" if start_minimized else "")
+    try:
+        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, run_path, 0, winreg.KEY_SET_VALUE)
+        try:
+            if enable:
+                winreg.SetValueEx(key, "WhoOptimize", 0, winreg.REG_SZ, cmd)
+            else:
+                try:
+                    winreg.DeleteValue(key, "WhoOptimize")
+                except FileNotFoundError:
+                    pass
+        finally:
+            winreg.CloseKey(key)
+    except Exception:
+        pass
+
+def _parse_ver(v: str):
+    nums = re.findall(r"\d+", str(v or ""))
+    return tuple(int(x) for x in nums[:4]) if nums else (0,)
+
+def _enable_native_resize():
+    if not IS_WINDOWS:
+        return
+    try:
+        import ctypes, time
+        user32 = ctypes.windll.user32
+        GWL_STYLE = -16
+        WS_THICKFRAME = 0x00040000
+        WS_MAXIMIZEBOX = 0x00010000
+        WS_MINIMIZEBOX = 0x00020000
+        SWP_NOMOVE = 0x0002
+        SWP_NOSIZE = 0x0001
+        SWP_NOZORDER = 0x0004
+        SWP_FRAMECHANGED = 0x0020
+        for _ in range(25):
+            hwnd = user32.FindWindowW(None, "WhoOptimize")
+            if hwnd:
+                style = user32.GetWindowLongW(hwnd, GWL_STYLE)
+                new_style = style | WS_THICKFRAME | WS_MAXIMIZEBOX | WS_MINIMIZEBOX
+                if new_style != style:
+                    user32.SetWindowLongW(hwnd, GWL_STYLE, new_style)
+                    user32.SetWindowPos(hwnd, 0, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED)
+                if "--minimized" in sys.argv and _WINDOW is not None:
+                    try:
+                        _WINDOW.minimize()
+                    except Exception:
+                        pass
+                break
+            time.sleep(0.15)
+    except Exception:
+        pass
+
 def main():
     global _WINDOW
     if not DB_PATH.exists():
@@ -1250,7 +1435,8 @@ def main():
         js_api=api,
         width=1360,
         height=860,
-        min_size=(1060, 680),
+        min_size=(920, 600),
+        resizable=True,
         background_color="#020203",
         frameless=True,
         easy_drag=False,
@@ -1258,7 +1444,7 @@ def main():
     )
 
     try:
-        webview.start(debug=False, gui="edgechromium" if IS_WINDOWS else None)
+        webview.start(func=_enable_native_resize, debug=False, gui="edgechromium" if IS_WINDOWS else None)
     except Exception:
         try:
             webview.start(debug=False)
