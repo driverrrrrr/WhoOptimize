@@ -1,0 +1,3484 @@
+{
+  "version": "2.0.0",
+  "app_name": "GlassTweak",
+  "categories": [
+    {
+      "id": "popular",
+      "name": "Популярное",
+      "icon": "sparkles",
+      "badge": "TOP"
+    },
+    {
+      "id": "base",
+      "name": "Базовое",
+      "icon": "sliders"
+    },
+    {
+      "id": "privacy",
+      "name": "Приватность и ИИ",
+      "icon": "eyeoff"
+    },
+    {
+      "id": "display_games",
+      "name": "Игры и экран",
+      "icon": "gamepad"
+    },
+    {
+      "id": "cpu_gpu",
+      "name": "Процессор и GPU",
+      "icon": "cpu"
+    },
+    {
+      "id": "ram",
+      "name": "Оперативная память",
+      "icon": "memory"
+    },
+    {
+      "id": "storage",
+      "name": "Накопители",
+      "icon": "harddrive"
+    },
+    {
+      "id": "network",
+      "name": "Сеть и пинг",
+      "icon": "wifi"
+    },
+    {
+      "id": "power",
+      "name": "Электропитание",
+      "icon": "zap"
+    },
+    {
+      "id": "customization",
+      "name": "Интерфейс",
+      "icon": "palette"
+    },
+    {
+      "id": "services",
+      "name": "Службы и обновления",
+      "icon": "server"
+    },
+    {
+      "id": "background",
+      "name": "Фоновая активность",
+      "icon": "layers"
+    },
+    {
+      "id": "devices",
+      "name": "Устройства и мышь",
+      "icon": "mouse"
+    },
+    {
+      "id": "security",
+      "name": "Безопасность",
+      "icon": "shield"
+    }
+  ],
+  "tweaks": [
+    {
+      "id": "mouse_accel_off",
+      "category": "base",
+      "also_in": [
+        "popular",
+        "devices"
+      ],
+      "group": "Отклик и ввод",
+      "title": "Акселерация мыши",
+      "desc": "Отключает повышенную точность указателя Windows для честного ввода 1:1 в играх.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "on_label": "Отключено",
+      "off_label": "По умолчанию",
+      "good_state": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Mouse",
+          "name": "MouseSpeed",
+          "type": "REG_SZ",
+          "on": "0",
+          "off": "1"
+        },
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Mouse",
+          "name": "MouseThreshold1",
+          "type": "REG_SZ",
+          "on": "0",
+          "off": "6"
+        },
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Mouse",
+          "name": "MouseThreshold2",
+          "type": "REG_SZ",
+          "on": "0",
+          "off": "10"
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "mouse_trails_off",
+      "category": "devices",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Мышь",
+      "title": "След указателя мыши",
+      "desc": "Отключает отображение шлейфа за курсором мыши.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Mouse",
+          "name": "MouseTrails",
+          "type": "REG_SZ",
+          "on": "0",
+          "off": "0"
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "mouse_snap_off",
+      "category": "devices",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Мышь",
+      "title": "Прыжок мыши к кнопке по умолчанию",
+      "desc": "Запрещает курсору автоматически перемещаться на кнопку ОК в диалоговых окнах.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Mouse",
+          "name": "SnapToDefaultButton",
+          "type": "REG_SZ",
+          "on": "0",
+          "off": "0"
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "menu_show_delay_0",
+      "category": "base",
+      "also_in": [
+        "popular",
+        "customization"
+      ],
+      "group": "Отклик интерфейса",
+      "title": "Ускорить открытие меню (0 мс)",
+      "desc": "Убирает задержку перед раскрытием контекстных и каскадных меню Windows.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Desktop",
+          "name": "MenuShowDelay",
+          "type": "REG_SZ",
+          "on": "0",
+          "off": "400"
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "fast_shutdown_tasks",
+      "category": "base",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Отклик интерфейса",
+      "title": "Быстрое завершение зависших задач",
+      "desc": "Автоматически закрывает зависшие приложения при выключении и сокращает таймаут служб до 2 сек.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Desktop",
+          "name": "AutoEndTasks",
+          "type": "REG_SZ",
+          "on": "1",
+          "off": "0"
+        },
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Desktop",
+          "name": "HungAppTimeout",
+          "type": "REG_SZ",
+          "on": "1000",
+          "off": "5000"
+        },
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Desktop",
+          "name": "WaitToKillAppTimeout",
+          "type": "REG_SZ",
+          "on": "2000",
+          "off": "20000"
+        },
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Desktop",
+          "name": "LowLevelHooksTimeout",
+          "type": "REG_SZ",
+          "on": "1000",
+          "off": "5000"
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control",
+          "name": "WaitToKillServiceTimeout",
+          "type": "REG_SZ",
+          "on": "2000",
+          "off": "5000"
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "hibernate_off",
+      "category": "base",
+      "also_in": [
+        "popular",
+        "power"
+      ],
+      "group": "Система и диск",
+      "title": "Отключить гибернацию",
+      "desc": "Освобождает место на диске C: (размер файла hiberfil.sys равен объёму ОЗУ). Не рекомендуется на ноутбуках.",
+      "risk": "caution",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power",
+          "name": "HibernateEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "commands": [
+        {
+          "on": "powercfg -h off",
+          "off": "powercfg -h on"
+        }
+      ]
+    },
+    {
+      "id": "maintenance_off",
+      "category": "base",
+      "also_in": [
+        "popular",
+        "background"
+      ],
+      "group": "Система и диск",
+      "title": "Отключить фоновое обслуживание Windows",
+      "desc": "Останавливает автоматический запуск задач обслуживания в простое (MaintenanceDisabled = 1).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\Maintenance",
+          "name": "MaintenanceDisabled",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "delivery_opt_off",
+      "category": "base",
+      "also_in": [
+        "popular",
+        "services"
+      ],
+      "group": "Обновления и доставка",
+      "title": "Оптимизация доставки P2P",
+      "desc": "Запрещает Windows раздавать и скачивать обновления с других компьютеров по сети (DODownloadMode = 0).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+          "name": "DODownloadMode",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "auto_driver_update_off",
+      "category": "base",
+      "also_in": [
+        "services"
+      ],
+      "group": "Обновления и доставка",
+      "title": "Автообновление драйверов через Windows Update",
+      "desc": "Запрещает Центру обновления Windows заменять ваши свежие драйверы NVIDIA/AMD старыми версиями.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+          "name": "SearchOrderConfig",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "store_auto_update_off",
+      "category": "base",
+      "also_in": [
+        "background"
+      ],
+      "group": "Обновления и доставка",
+      "title": "Автообновление приложений Microsoft Store",
+      "desc": "Отключает фоновую загрузку обновлений UWP-приложений из магазина.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\WindowsStore",
+          "name": "AutoDownload",
+          "type": "REG_DWORD",
+          "on": 2,
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "sysmain_off",
+      "category": "base",
+      "also_in": [
+        "popular",
+        "storage"
+      ],
+      "group": "Службы и фоновые процессы",
+      "title": "SysMain (Prefetch, Superfetch)",
+      "desc": "Отключает предзагрузку приложений в ОЗУ. Рекомендуется для быстрых SSD/NVMe.",
+      "risk": "caution",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\SysMain",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "EnablePrefetcher",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "EnableSuperfetch",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "EnableBootTrace",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "search_indexing_off",
+      "category": "base",
+      "also_in": [
+        "services"
+      ],
+      "group": "Службы и фоновые процессы",
+      "title": "Индексация поиска Windows (WSearch)",
+      "desc": "Снижает фоновую нагрузку на SSD и CPU. Поиск по файлам станет чуть медленнее.",
+      "risk": "caution",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\WSearch",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        }
+      ]
+    },
+    {
+      "id": "edge_bg_off",
+      "category": "base",
+      "also_in": [
+        "background"
+      ],
+      "group": "Службы и фоновые процессы",
+      "title": "Ускорение запуска и фон Microsoft Edge",
+      "desc": "Запрещает Edge запускаться в фоне при старте системы и после закрытия окна.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "StartupBoostEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "BackgroundModeEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "game_mode_on",
+      "category": "display_games",
+      "also_in": [
+        "popular",
+        "base"
+      ],
+      "group": "Игры и графика",
+      "title": "Игровой режим Windows (Game Mode)",
+      "desc": "Отдаёт приоритет ресурсов CPU/GPU активной игре и подавляет уведомления.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\GameBar",
+          "name": "AutoGameModeEnabled",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "hags_on",
+      "category": "display_games",
+      "also_in": [
+        "popular",
+        "base"
+      ],
+      "group": "Игры и графика",
+      "title": "Планирование GPU с аппаратным ускорением (HAGS)",
+      "desc": "Включает HwSchMode = 2 (необходимо для DLSS 3 Frame Gen). На старых картах можно выключить.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "HwSchMode",
+          "type": "REG_DWORD",
+          "on": 2,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "gamedvr_fse_off",
+      "category": "display_games",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Полный экран и запись",
+      "title": "Отключить GameDVR, Game Bar и оптимизации FSE",
+      "desc": "Выключает фоновую запись экрана Xbox GameDVR и принудительно включает честный полный экран.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\GameBar",
+          "name": "ShowStartupPanel",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        },
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\GameBar",
+          "name": "GamePanelStartupTipIndex",
+          "type": "REG_DWORD",
+          "on": 3,
+          "off": 0
+        },
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\GameBar",
+          "name": "AllowAutoGameMode",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        },
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\GameBar",
+          "name": "UseNexusForGameBarEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        },
+        {
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_Enabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        },
+        {
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_FSEBehaviorMode",
+          "type": "REG_DWORD",
+          "on": 2,
+          "off": 0
+        },
+        {
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_FSEBehavior",
+          "type": "REG_DWORD",
+          "on": 2,
+          "off": 0
+        },
+        {
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_HonorUserFSEBehaviorMode",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        },
+        {
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_DXGIHonorFSEWindowsCompatible",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        },
+        {
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_EFSEFeatureFlags",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        },
+        {
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_DSEBehavior",
+          "type": "REG_DWORD",
+          "on": 2,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AppCaptureEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "monitor_latency_0",
+      "category": "display_games",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Задержка дисплея",
+      "title": "Минимальная задержка монитора (DXGKrnl)",
+      "desc": "Устанавливает MonitorLatencyTolerance и MonitorRefreshLatencyTolerance в 0.",
+      "risk": "caution",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\DXGKrnl",
+          "name": "MonitorLatencyTolerance",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\DXGKrnl",
+          "name": "MonitorRefreshLatencyTolerance",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "game_priority_high",
+      "category": "cpu_gpu",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Планировщик CPU",
+      "title": "Высокий приоритет игровых задач (MMCSS)",
+      "desc": "Назначает GPU Priority = 8, Priority = 6, High scheduling для ветки Tasks\\Games.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Affinity",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Background Only",
+          "type": "REG_SZ",
+          "on": "False",
+          "off": "False"
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Clock Rate",
+          "type": "REG_DWORD",
+          "on": 10000,
+          "off": 10000
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "GPU Priority",
+          "type": "REG_DWORD",
+          "on": 8,
+          "off": 8
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Priority",
+          "type": "REG_DWORD",
+          "on": 6,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Scheduling Category",
+          "type": "REG_SZ",
+          "on": "High",
+          "off": "Medium"
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "SFIO Priority",
+          "type": "REG_SZ",
+          "on": "High",
+          "off": "Normal"
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "multimedia_responsiveness_0",
+      "category": "cpu_gpu",
+      "also_in": [
+        "popular",
+        "network"
+      ],
+      "group": "Планировщик CPU",
+      "title": "Приоритет мультимедиа и отключение троттлинга сети",
+      "desc": "SystemResponsiveness = 0 и NetworkThrottlingIndex = 0xFFFFFFFF (без резервирования 20% CPU фоном).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "NetworkThrottlingIndex",
+          "type": "REG_DWORD",
+          "on": 4294967295,
+          "off": 10
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "SystemResponsiveness",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 20
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "win32_priority_26",
+      "category": "cpu_gpu",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Распределение CPU (Win32PrioritySeparation)",
+      "title": "Win32PrioritySeparation — вариант 0x26",
+      "desc": "Короткий фиксированный квант с максимальным бустом активного окна (популярный игровой пресет).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+          "name": "Win32PrioritySeparation",
+          "type": "REG_DWORD",
+          "on": 38,
+          "off": 2
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "win32_priority_36",
+      "category": "cpu_gpu",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Распределение CPU (Win32PrioritySeparation)",
+      "title": "Win32PrioritySeparation — вариант 0x36",
+      "desc": "Альтернативный квант 0x36 для плавности frame-time. Не включай одновременно с 0x26.",
+      "risk": "caution",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+          "name": "Win32PrioritySeparation",
+          "type": "REG_DWORD",
+          "on": 54,
+          "off": 2
+        }
+      ]
+    },
+    {
+      "id": "gpu_per_cpu_dpc",
+      "category": "cpu_gpu",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Видеокарта (GPU)",
+      "title": "Распределение DPC-обработки GPU по ядрам CPU",
+      "desc": "Включает RmGpsPsEnablePerCpuCoreDpc для GraphicsDrivers и NVIDIA nvlddmkm.",
+      "risk": "caution",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "RmGpsPsEnablePerCpuCoreDpc",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Power",
+          "name": "RmGpsPsEnablePerCpuCoreDpc",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\nvlddmkm",
+          "name": "RmGpsPsEnablePerCpuCoreDpc",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\nvlddmkm\\NVAPI",
+          "name": "RmGpsPsEnablePerCpuCoreDpc",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\nvlddmkm\\Global\\NVTweak",
+          "name": "RmGpsPsEnablePerCpuCoreDpc",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "gpu_energy_drv_off",
+      "category": "cpu_gpu",
+      "also_in": [
+        "popular",
+        "power"
+      ],
+      "group": "Видеокарта (GPU)",
+      "title": "Отключить драйвер учёта энергии GPU",
+      "desc": "Отключает службу GpuEnergyDrv (Start = 4). Снижает лишний фоновый мониторинг энергопотребления GPU.",
+      "risk": "caution",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\GpuEnergyDrv",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        }
+      ]
+    },
+    {
+      "id": "cpu_mitigations_off",
+      "category": "cpu_gpu",
+      "also_in": [
+        "popular",
+        "security"
+      ],
+      "group": "Продвинутый уровень",
+      "title": "Отключить часть защит процессора (Spectre/Meltdown)",
+      "desc": "FeatureSettingsOverride = 3. Повышает FPS на старых CPU, но снижает защиту от уязвимостей ядра.",
+      "risk": "extreme",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "FeatureSettingsOverride",
+          "type": "REG_DWORD",
+          "on": 3,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "FeatureSettingsOverrideMask",
+          "type": "REG_DWORD",
+          "on": 3,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "power_throttling_off",
+      "category": "power",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Энергосбережение",
+      "title": "Отключить ограничение питания (Power Throttling)",
+      "desc": "PowerThrottlingOff = 1. Запрещает Windows снижать частоту фоновых и игровых процессов.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+          "name": "PowerThrottlingOff",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "power_low_latency",
+      "category": "power",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Энергосбережение",
+      "title": "Параметр низкой задержки питания (100%)",
+      "desc": "Устанавливает LowLatencyScalingPercentage = 100 (0x64) для мгновенного отклика частот.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power",
+          "name": "LowLatencyScalingPercentage",
+          "type": "REG_DWORD",
+          "on": 100,
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "power_scheme_defaults",
+      "category": "power",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Схемы питания",
+      "title": "Отключить парковку и энергосбережение схем питания",
+      "desc": "Обнуляет индексы AC/DC энергосбережения CPU и USB в схемах Balanced и High Performance.",
+      "risk": "caution",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\2a737441-1930-4402-8d77-b2bebba308a3\\d4e98f31-5ffe-4ce1-be31-1b38b384c009\\DefaultPowerSchemeValues\\381b4222-f694-41f0-9685-ff5bb260df2e",
+          "name": "ACSettingIndex",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\2a737441-1930-4402-8d77-b2bebba308a3\\d4e98f31-5ffe-4ce1-be31-1b38b384c009\\DefaultPowerSchemeValues\\381b4222-f694-41f0-9685-ff5bb260df2e",
+          "name": "DCSettingIndex",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\2a737441-1930-4402-8d77-b2bebba308a3\\d4e98f31-5ffe-4ce1-be31-1b38b384c009\\DefaultPowerSchemeValues\\8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+          "name": "ACSettingIndex",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\54533251-82be-4824-96c1-47b60b740d00\\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\\DefaultPowerSchemeValues\\381b4222-f694-41f0-9685-ff5bb260df2e",
+          "name": "ACSettingIndex",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\54533251-82be-4824-96c1-47b60b740d00\\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\\DefaultPowerSchemeValues\\381b4222-f694-41f0-9685-ff5bb260df2e",
+          "name": "DCSettingIndex",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\54533251-82be-4824-96c1-47b60b740d00\\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\\DefaultPowerSchemeValues\\8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+          "name": "ACSettingIndex",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "ultimate_power_plan",
+      "category": "power",
+      "group": "Схемы питания",
+      "title": "Активировать схему «Максимальная производительность»",
+      "desc": "Разблокирует и включает скрытую схему Ultimate Performance в Windows 10/11.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "commands": [
+        {
+          "on": "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61",
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "bcdedit_fast_boot",
+      "category": "power",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Загрузка Windows (bcdedit)",
+      "title": "Отключить Hypervisor, TPM entropy и анимацию загрузки",
+      "desc": "Применяет параметры bcdedit параметры загрузки через bcdedit. Осторожно: ломает WSL2/Docker/VBS.",
+      "risk": "extreme",
+      "preset_opt": false,
+      "preset_max": false,
+      "commands": [
+        {
+          "on": "bcdedit /set hypervisorlaunchtype off",
+          "off": "bcdedit /set hypervisorlaunchtype auto"
+        },
+        {
+          "on": "bcdedit /set tpmbootentropy ForceDisable",
+          "off": "bcdedit /deletevalue tpmbootentropy"
+        },
+        {
+          "on": "bcdedit /timeout 0",
+          "off": "bcdedit /timeout 30"
+        },
+        {
+          "on": "bcdedit /set bootux disabled",
+          "off": "bcdedit /set bootux standard"
+        },
+        {
+          "on": "bcdedit /set bootmenupolicy standard",
+          "off": "bcdedit /set bootmenupolicy standard"
+        },
+        {
+          "on": "bcdedit /set quietboot yes",
+          "off": "bcdedit /set quietboot no"
+        }
+      ]
+    },
+    {
+      "id": "disable_page_combining",
+      "category": "ram",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Управление памятью",
+      "title": "Отключить объединение страниц (Page Combining)",
+      "desc": "DisablePageCombining = 1. Уменьшает фоновую работу CPU по дедупликации ОЗУ.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "DisablePageCombining",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "large_system_cache_off",
+      "category": "ram",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Управление памятью",
+      "title": "Отключить большой системный кэш",
+      "desc": "LargeSystemCache = 0 (рекомендуется для игр и рабочих программ, чтобы кэш не вытеснял приложения).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "LargeSystemCache",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "ram_pack_1",
+      "category": "ram",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Пакеты настроек ОЗУ",
+      "title": "Набор настроек памяти №1 (агрессивный)",
+      "desc": "DisablePagingExecutive, SystemPages=FFFFFFFF, IoPageLockLimit, отключение CFG/SEHOP. Требует перезагрузки.",
+      "risk": "extreme",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "DisablePagingExecutive",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "LargeSystemCache",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "NonPagedPoolQuota",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "NonPagedPoolSize",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "PagedPoolQuota",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "PagedPoolSize",
+          "type": "REG_DWORD",
+          "on": 192,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "SystemPages",
+          "type": "REG_DWORD",
+          "on": 4294967295,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "PoolUsageMaximum",
+          "type": "REG_DWORD",
+          "on": 96,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "IoPageLockLimit",
+          "type": "REG_DWORD",
+          "on": 8000000,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "DisablePagingCombining",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        }
+      ]
+    },
+    {
+      "id": "ram_pack_2",
+      "category": "ram",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Пакеты настроек ОЗУ",
+      "title": "Набор настроек памяти №2",
+      "desc": "Расширенные лимиты пулов (SessionPoolSize, SecondLevelDataCache, IoPageLockLimit 16 МБ).",
+      "risk": "extreme",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "ClearPageFileAtShutdown",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "DisablePagingExecutive",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "SecondLevelDataCache",
+          "type": "REG_DWORD",
+          "on": 1024,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "SessionPoolSize",
+          "type": "REG_DWORD",
+          "on": 192,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "SessionViewSize",
+          "type": "REG_DWORD",
+          "on": 192,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "IoPageLockLimit",
+          "type": "REG_DWORD",
+          "on": 16710656,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "svchost_split_16",
+      "category": "ram",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Профили служб (SvcHostSplitThresholdInKB)",
+      "title": "Группировка svchost — профиль 16 ГБ ОЗУ",
+      "desc": "Объединяет службы в меньше процессов svchost, если у вас 16 ГБ ОЗУ.",
+      "risk": "safe",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control",
+          "name": "SvcHostSplitThresholdInKB",
+          "type": "REG_DWORD",
+          "on": 16777216,
+          "off": 3670016
+        }
+      ]
+    },
+    {
+      "id": "svchost_split_32",
+      "category": "ram",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Профили служб (SvcHostSplitThresholdInKB)",
+      "title": "Группировка svchost — профиль 32 ГБ ОЗУ",
+      "desc": "Оптимальный порог разделения процессов svchost для ПК с 32 ГБ ОЗУ.",
+      "risk": "safe",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control",
+          "name": "SvcHostSplitThresholdInKB",
+          "type": "REG_DWORD",
+          "on": 33554432,
+          "off": 3670016
+        }
+      ]
+    },
+    {
+      "id": "ssd_profile",
+      "category": "storage",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Профиль диска",
+      "title": "Оптимизация под SSD / NVMe",
+      "desc": "Отключает Prefetcher/Superfetch/SysMain, сохраняет TRIM (DisableDeleteNotification = 0).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "EnableBootTrace",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "EnablePrefetcher",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "EnableSuperfetch",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "SfTracingState",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "name": "DisableDeleteNotification",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\SysMain",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "hdd_profile",
+      "category": "storage",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Профиль диска",
+      "title": "Профиль для классического HDD",
+      "desc": "Включает Prefetcher/Superfetch/SysMain и FontCache (используй только если система на HDD).",
+      "risk": "safe",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "EnablePrefetcher",
+          "type": "REG_DWORD",
+          "on": 3,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+          "name": "EnableSuperfetch",
+          "type": "REG_DWORD",
+          "on": 3,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "name": "DisableDeleteNotification",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\FontCache",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 2,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\SysMain",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 2,
+          "off": 2
+        }
+      ]
+    },
+    {
+      "id": "ntfs_last_access_off",
+      "category": "storage",
+      "group": "Файловая система",
+      "title": "Отключить запись времени последнего доступа NTFS",
+      "desc": "Уменьшает количество лишних операций записи на SSD при чтении файлов.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "commands": [
+        {
+          "on": "fsutil behavior set disablelastaccess 1",
+          "off": "fsutil behavior set disablelastaccess 2"
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "lanman_tweaks",
+      "category": "network",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Локальная сеть и отклик",
+      "title": "Оптимизация LanmanServer (общий доступ)",
+      "desc": "Настройки autodisconnect, IRPStackSize = 32, EnableOplocks = 0.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "name": "autodisconnect",
+          "type": "REG_DWORD",
+          "on": 4294967295,
+          "off": 15
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "name": "Size",
+          "type": "REG_DWORD",
+          "on": 3,
+          "off": 1
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "name": "EnableOplocks",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "name": "IRPStackSize",
+          "type": "REG_DWORD",
+          "on": 32,
+          "off": 15
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "name": "SharingViolationDelay",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 200
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "name": "SharingViolationRetries",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 5
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "tcp_nagle_off",
+      "category": "network",
+      "group": "Игровой пинг",
+      "title": "Отключить алгоритм Нейгла (TCPNoDelay)",
+      "desc": "Отправляет игровые пакеты без искусственной буферизации (требуется проверка на активном интерфейсе).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "commands": [
+        {
+          "on": "netsh int tcp set global autotuninglevel=normal",
+          "off": null
+        },
+        {
+          "on": "netsh int tcp set global ecncapability=disabled",
+          "off": null
+        },
+        {
+          "on": "netsh int tcp set global timestamps=disabled",
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "telemetry_off",
+      "category": "privacy",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Телеметрия и диагностика",
+      "title": "Отключить телеметрию и сбор данных",
+      "desc": "Отключает DiagTrack, dmwappushservice и устанавливает политику телеметрии в минимум.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowTelemetry",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\DiagTrack",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\dmwappushservice",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\diagsvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\diagnosticshub.standardcollector.service",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "tailored_exp_off",
+      "category": "privacy",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Подсказки и реклама",
+      "title": "Отключить персональные рекомендации",
+      "desc": "TailoredExperiencesWithDiagnosticDataEnabled = 0.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "windows_tips_off",
+      "category": "privacy",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Подсказки и реклама",
+      "title": "Отключить советы Windows",
+      "desc": "SoftLandingEnabled = 0. Убирает всплывающие подсказки «Попробуйте это».",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "silent_apps_off",
+      "category": "privacy",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Подсказки и реклама",
+      "title": "Отключить тихую установку рекламных приложений",
+      "desc": "SilentInstalledAppsEnabled = 0. Windows больше не ставит мусорные игры и TikTok сама.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "web_search_off",
+      "category": "privacy",
+      "also_in": [
+        "popular",
+        "customization"
+      ],
+      "group": "Поиск и виджеты",
+      "title": "Отключить веб-подсказки Bing в поиске",
+      "desc": "DisableSearchBoxSuggestions = 1. Поиск Пуск работает мгновенно и только по локальным файлам.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchBoxSuggestions",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "search_highlights_off",
+      "category": "privacy",
+      "also_in": [
+        "popular",
+        "customization"
+      ],
+      "group": "Поиск и виджеты",
+      "title": "Отключить «Интересное» в поиске",
+      "desc": "Убирает картинки и тренды из строки поиска Windows.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsDynamicSearchBoxEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "widgets_w11_off",
+      "category": "privacy",
+      "also_in": [
+        "popular",
+        "customization"
+      ],
+      "group": "Поиск и виджеты",
+      "title": "Отключить виджеты Windows 11",
+      "desc": "Убирает панель новостей и виджетов, освобождая ОЗУ.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "name": "AllowNewsAndInterests",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "news_w10_off",
+      "category": "privacy",
+      "also_in": [
+        "popular",
+        "customization"
+      ],
+      "group": "Поиск и виджеты",
+      "title": "Отключить новости и интересы Windows 10",
+      "desc": "Убирает погоду и ленту новостей с панели задач.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+          "name": "EnableFeeds",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "hide_recent_files",
+      "category": "customization",
+      "also_in": [
+        "popular",
+        "privacy"
+      ],
+      "group": "Проводник",
+      "title": "Скрыть недавние файлы в Проводнике",
+      "desc": "ShowRecent = 0. Проводник выглядит чище и быстрее открывается.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "name": "ShowRecent",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "show_file_ext",
+      "category": "customization",
+      "group": "Проводник",
+      "title": "Показывать расширения файлов (.exe, .reg, .txt)",
+      "desc": "Базовый must-have после переустановки Windows.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "win10_context_menu",
+      "category": "customization",
+      "group": "Проводник",
+      "title": "Классическое контекстное меню Windows 10 (в Win 11)",
+      "desc": "Убирает лишний клик «Показать дополнительные параметры» при ПКМ.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+          "name": "",
+          "type": "REG_SZ",
+          "on": "",
+          "off": null
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "window_anim_off",
+      "category": "customization",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Визуальные эффекты",
+      "title": "Отключить анимацию сворачивания окон",
+      "desc": "MinAnimate = 0. Окна открываются и сворачиваются мгновенно.",
+      "risk": "safe",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Desktop\\WindowMetrics",
+          "name": "MinAnimate",
+          "type": "REG_SZ",
+          "on": "0",
+          "off": "1"
+        }
+      ]
+    },
+    {
+      "id": "taskbar_anim_off",
+      "category": "customization",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Визуальные эффекты",
+      "title": "Отключить анимацию панели задач",
+      "desc": "TaskbarAnimations = 0.",
+      "risk": "safe",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAnimations",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ]
+    },
+    {
+      "id": "aero_peek_off",
+      "category": "customization",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Визуальные эффекты",
+      "title": "Отключить предпросмотр рабочего стола (Aero Peek)",
+      "desc": "EnableAeroPeek = 0.",
+      "risk": "safe",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\DWM",
+          "name": "EnableAeroPeek",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ]
+    },
+    {
+      "id": "transparency_off",
+      "category": "customization",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Визуальные эффекты",
+      "title": "Отключить прозрачность Windows (Mica/Acrylic)",
+      "desc": "EnableTransparency = 0. Экономит немного ресурсов GPU на слабых ПК.",
+      "risk": "safe",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "EnableTransparency",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ]
+    },
+    {
+      "id": "uwp_bg_off",
+      "category": "background",
+      "also_in": [
+        "popular",
+        "base"
+      ],
+      "group": "Фоновые процессы",
+      "title": "Ограничить фоновые UWP-приложения",
+      "desc": "GlobalUserDisabled = 1. Запрещает приложениям из Store висеть в памяти в фоне.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+          "name": "GlobalUserDisabled",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "no_restart_apps",
+      "category": "background",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Фоновые процессы",
+      "title": "Не перезапускать приложения при входе в Windows",
+      "desc": "RestartApps = 0. После ребута открывается чистый рабочий стол.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+          "name": "RestartApps",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "file_history_off",
+      "category": "services",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Фоновые службы",
+      "title": "Отключить историю файлов (fhsvc)",
+      "desc": "Отключает службу резервного копирования истории файлов Windows.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\fhsvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        }
+      ],
+      "badge": "rec"
+    },
+    {
+      "id": "xbox_services_off",
+      "category": "services",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Фоновые службы",
+      "title": "Отключить службы Xbox и MapsBroker",
+      "desc": "Отключает MapsBroker, XblGameSave, XboxNetApiSvc, XboxGipSvc, XblAuthManager.",
+      "risk": "caution",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\MapsBroker",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\XblGameSave",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\XboxNetApiSvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\XboxGipSvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\XblAuthManager",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        }
+      ]
+    },
+    {
+      "id": "wu_disable_all",
+      "category": "services",
+      "also_in": [
+        "popular",
+        "base"
+      ],
+      "group": "Центр обновления Windows",
+      "title": "Полностью отключить обновления Windows",
+      "desc": "Останавливает и отключает wuauserv, WaaSMedicSvc, UsoSvc, BITS, DoSvc и ставит политики NoAutoUpdate.",
+      "risk": "extreme",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\wuauserv",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\WaaSMedicSvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\UsoSvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\BITS",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\DoSvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DoNotConnectToWindowsUpdateInternetLocations",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "SetDisableUXWUAccess",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        }
+      ],
+      "commands": [
+        {
+          "on": "net stop wuauserv",
+          "off": "net start wuauserv"
+        },
+        {
+          "on": "net stop UsoSvc",
+          "off": "net start UsoSvc"
+        }
+      ]
+    },
+    {
+      "id": "uac_off",
+      "category": "security",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Контроль учётных записей",
+      "title": "Отключить UAC (EnableLUA = 0)",
+      "desc": "Убирает запросы подтверждения администратора. Осторожно: снижает безопасность системы.",
+      "risk": "extreme",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "EnableLUA",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ]
+    },
+    {
+      "id": "defender_off",
+      "category": "security",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Windows Defender и уведомления",
+      "title": "Отключить Windows Defender (политики и службы)",
+      "desc": "отключает Real-Time Protection, WinDefend и SecurityHealthService. На Win 11 может потребоваться выключить Tamper Protection вручную.",
+      "risk": "extreme",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\WinDefend",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\SecurityHealthService",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\WdNisSvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Sense",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\wscsvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 2
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+          "name": "DisableRoutinelyTakingAction",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+          "name": "ServiceKeepAlive",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "name": "DisableBehaviorMonitoring",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "name": "DisableIOAVProtection",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "name": "DisableOnAccessProtection",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "name": "DisableRealtimeMonitoring",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "dma_remapping_off",
+      "category": "devices",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Системные шины и DMA",
+      "title": "Отключить DMA Remapping для драйверов",
+      "desc": "Ставит DmaRemappingCompatible = 0 для USB, PCI, GPU, клавиатуры, мыши, звука и накопителей.",
+      "risk": "extreme",
+      "preset_opt": false,
+      "preset_max": false,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\intelppm\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\pci\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\kbdhid\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\NdisWan\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\EhStorClass\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\HDAudBus\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\partmgr\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\ACPI\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\acpipagr\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\BasicDisplay\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\BasicRender\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\dc1-controller\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\intelpep\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\MEIx64\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\monitor\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\mouhid\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\msisadrv\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\NdisVirtualBus\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\NvModuleTracker\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\storahci\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\umbus\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\USBHUB3\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\USBXHCI\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\vdrvroot\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\vwifibus\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\WpdUpFltr\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\WUDFWpdFs\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\xinputhid\\Parameters",
+          "name": "DmaRemappingCompatible",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "copilot_off",
+      "category": "privacy",
+      "also_in": [
+        "popular",
+        "base"
+      ],
+      "group": "ИИ-функции Windows",
+      "title": "Отключить Windows Copilot",
+      "desc": "Полностью убирает встроенного ИИ-помощника Copilot из системы и панели задач.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "badge": "rec",
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "recall_off",
+      "category": "privacy",
+      "also_in": [
+        "popular"
+      ],
+      "group": "ИИ-функции Windows",
+      "title": "Отключить Windows Recall (анализ экрана)",
+      "desc": "Запрещает создание фоновых снимков экрана и локальный анализ данных ИИ-службой Recall.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableAIDataAnalysis",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        }
+      ]
+    },
+    {
+      "id": "taskbar_end_task",
+      "category": "customization",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Панель задач",
+      "title": "Кнопка «Завершить задачу» по ПКМ на панели задач",
+      "desc": "Позволяет закрывать зависшие игры и программы прямо через правый клик по иконке в панели задач (Win 11).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "name": "TaskbarEndTask",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        }
+      ]
+    },
+    {
+      "id": "sticky_keys_off",
+      "category": "devices",
+      "also_in": [
+        "popular",
+        "display_games"
+      ],
+      "group": "Клавиатура",
+      "title": "Отключить залипание клавиш (5× Shift)",
+      "desc": "Убирает всплывающее окно залипания клавиш, которое сворачивает игры при частом нажатии Shift.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "badge": "rec",
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Control Panel\\Accessibility\\StickyKeys",
+          "name": "Flags",
+          "type": "REG_SZ",
+          "on": "506",
+          "off": "510"
+        }
+      ]
+    },
+    {
+      "id": "fast_startup_off",
+      "category": "power",
+      "group": "Загрузка и питание",
+      "title": "Отключить быстрый запуск (Hiberboot)",
+      "desc": "Обеспечивает чистую перезагрузку ядра и драйверов при каждом выключении ПК.",
+      "risk": "safe",
+      "preset_opt": false,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+          "name": "HiberbootEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ]
+    },
+    {
+      "id": "wer_off",
+      "category": "privacy",
+      "group": "Телеметрия и диагностика",
+      "title": "Отключить отчёты об ошибках Windows (WER)",
+      "desc": "Останавливает отправку дампов и отчётов о сбоях в Microsoft.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "Disabled",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": 0
+        },
+        {
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\WerSvc",
+          "name": "Start",
+          "type": "REG_DWORD",
+          "on": 4,
+          "off": 3
+        }
+      ]
+    },
+    {
+      "id": "lockscreen_ads_off",
+      "category": "privacy",
+      "group": "Подсказки и реклама",
+      "title": "Отключить советы и рекламу на экране блокировки",
+      "desc": "Убирает рекламные подписи и предложения на экране входа Windows.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338387Enabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        },
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenOverlayEnabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ]
+    },
+    {
+      "id": "advertising_id_off",
+      "category": "privacy",
+      "also_in": [
+        "popular"
+      ],
+      "group": "Телеметрия и диагностика",
+      "title": "Отключить рекламный идентификатор Windows",
+      "desc": "Запрещает приложениям отслеживать активность через общий Advertising ID.",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "type": "REG_DWORD",
+          "on": 0,
+          "off": 1
+        }
+      ]
+    },
+    {
+      "id": "delay_feature_updates",
+      "category": "services",
+      "group": "Центр обновления Windows",
+      "title": "Отложить крупные обновления функций на 365 дней",
+      "desc": "Оставляет важные патчи безопасности, но защищает от сырых годовых сборок Windows (как в WinUtil).",
+      "risk": "safe",
+      "preset_opt": true,
+      "preset_max": true,
+      "registry": [
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdates",
+          "type": "REG_DWORD",
+          "on": 1,
+          "off": null
+        },
+        {
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdatesPeriodInDays",
+          "type": "REG_DWORD",
+          "on": 365,
+          "off": null
+        }
+      ]
+    }
+  ],
+  "cleanup": [
+    {
+      "id": "temp_user",
+      "group": "Windows",
+      "title": "Временные файлы (%TEMP%)",
+      "path": "%TEMP%",
+      "risk": "safe"
+    },
+    {
+      "id": "temp_win",
+      "group": "Windows",
+      "title": "Системный Temp (C:\\Windows\\Temp)",
+      "path": "C:\\Windows\\Temp",
+      "risk": "safe"
+    },
+    {
+      "id": "thumbnails",
+      "group": "Windows",
+      "title": "Кэш эскизов Проводника",
+      "path": "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer",
+      "risk": "safe"
+    },
+    {
+      "id": "wu_cache",
+      "group": "Windows",
+      "title": "Кэш Windows Update (SoftwareDistribution)",
+      "path": "C:\\Windows\\SoftwareDistribution\\Download",
+      "risk": "safe"
+    },
+    {
+      "id": "wer_dumps",
+      "group": "Windows",
+      "title": "Отчёты об ошибках и дампы",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\WER",
+      "risk": "safe"
+    },
+    {
+      "id": "dx_cache",
+      "group": "Графика",
+      "title": "DirectX Shader Cache",
+      "path": "%LOCALAPPDATA%\\D3DSCache;%LOCALAPPDATA%\\NVIDIA\\DXCache;%LOCALAPPDATA%\\AMD\\DxCache",
+      "risk": "caution"
+    },
+    {
+      "id": "nvidia_cache",
+      "group": "Графика",
+      "title": "Кэш шейдеров NVIDIA",
+      "path": "%LOCALAPPDATA%\\NVIDIA\\DXCache",
+      "risk": "caution"
+    },
+    {
+      "id": "chrome_cache",
+      "group": "Браузеры",
+      "title": "Кэш Google Chrome",
+      "path": "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache;%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Code Cache",
+      "risk": "safe"
+    },
+    {
+      "id": "cbs_logs",
+      "group": "Windows",
+      "title": "Журналы установки Windows (CBS / Logs)",
+      "path": "C:\\Windows\\Logs\\CBS",
+      "risk": "safe"
+    }
+  ],
+  "uwp_apps": [
+    {
+      "id": "Clipchamp.Clipchamp",
+      "name": "Clipchamp",
+      "desc": "Видеоредактор Microsoft"
+    },
+    {
+      "id": "Microsoft.BingNews",
+      "name": "Новости (Bing News)",
+      "desc": "Лента новостей"
+    },
+    {
+      "id": "Microsoft.BingWeather",
+      "name": "Погода",
+      "desc": "Виджет и приложение погоды"
+    },
+    {
+      "id": "Microsoft.MicrosoftSolitaireCollection",
+      "name": "Пасьянсы Microsoft",
+      "desc": "Коллекция игр"
+    },
+    {
+      "id": "Microsoft.MicrosoftStickyNotes",
+      "name": "Записки",
+      "desc": "Стикеры на рабочий стол"
+    },
+    {
+      "id": "Microsoft.People",
+      "name": "Люди",
+      "desc": "Контакты Windows"
+    },
+    {
+      "id": "Microsoft.WindowsFeedbackHub",
+      "name": "Центр отзывов",
+      "desc": "Телеметрия и отзывы"
+    },
+    {
+      "id": "Microsoft.GetHelp",
+      "name": "Техническая поддержка",
+      "desc": "Справочное приложение"
+    },
+    {
+      "id": "Microsoft.Getstarted",
+      "name": "Советы Windows",
+      "desc": "Обучающие карточки"
+    },
+    {
+      "id": "Microsoft.WindowsMaps",
+      "name": "Карты Windows",
+      "desc": "Офлайн карты"
+    },
+    {
+      "id": "Microsoft.YourPhone",
+      "name": "Связь с телефоном",
+      "desc": "Phone Link"
+    },
+    {
+      "id": "Microsoft.ZuneMusic",
+      "name": "Медиаплеер",
+      "desc": "Стандартный плеер"
+    },
+    {
+      "id": "Microsoft.549981C3F5F10",
+      "name": "Cortana",
+      "desc": "Голосовой ассистент"
+    },
+    {
+      "id": "Microsoft.Windows.DevHome",
+      "name": "Dev Home",
+      "desc": "Панель разработчика"
+    },
+    {
+      "id": "MicrosoftTeams",
+      "name": "Microsoft Teams",
+      "desc": "Автоустанавливаемый клиент"
+    }
+  ],
+  "tools": [
+    {
+      "name": "Драйверы NVIDIA",
+      "desc": "Официальная загрузка GeForce Game Ready",
+      "url": "https://www.nvidia.com/en-us/drivers/",
+      "tag": "GPU"
+    },
+    {
+      "name": "Драйверы AMD",
+      "desc": "Официальная загрузка Radeon Adrenalin",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "tag": "GPU"
+    },
+    {
+      "name": "Драйверы Intel",
+      "desc": "Драйверы чипсета и графики Intel",
+      "url": "https://www.intel.com/content/www/us/en/download-center/home.html",
+      "tag": "CPU/GPU"
+    },
+    {
+      "name": "Диспетчер устройств",
+      "desc": "Управление драйверами и оборудованием",
+      "cmd": "devmgmt.msc",
+      "tag": "Система"
+    },
+    {
+      "name": "Журнал событий (EventX)",
+      "desc": "Проверка ошибок и сбоев Windows",
+      "cmd": "eventvwr.msc",
+      "tag": "Диагностика"
+    },
+    {
+      "name": "Службы Windows",
+      "desc": "Просмотр и управление системными службами",
+      "cmd": "services.msc",
+      "tag": "Службы"
+    },
+    {
+      "name": "Редактор реестра",
+      "desc": "Прямой доступ к веткам HKCU / HKLM",
+      "cmd": "regedit.exe",
+      "tag": "Система"
+    },
+    {
+      "name": "Параметры звука",
+      "desc": "Классическое окно устройств воспроизведения",
+      "cmd": "mmsys.cpl",
+      "tag": "Аудио"
+    },
+    {
+      "name": "Параметры мыши",
+      "desc": "Свойства указателя и чувствительности",
+      "cmd": "main.cpl",
+      "tag": "Ввод"
+    },
+    {
+      "name": "Электропитание",
+      "desc": "Классические схемы питания Windows",
+      "cmd": "powercfg.cpl",
+      "tag": "Питание"
+    },
+    {
+      "name": "Сетевые адаптеры",
+      "desc": "Список подключений Ethernet / Wi-Fi",
+      "cmd": "ncpa.cpl",
+      "tag": "Сеть"
+    },
+    {
+      "name": "Перезагрузка в BIOS / UEFI",
+      "desc": "Быстрый вход в BIOS без спама Del/F2",
+      "cmd": "shutdown /r /fw /t 3",
+      "tag": "BIOS"
+    }
+  ],
+  "apps": [
+    {
+      "id": "Google.Chrome",
+      "name": "Google Chrome",
+      "cat": "Браузеры",
+      "desc": "Популярный быстрый браузер"
+    },
+    {
+      "id": "Brave.Brave",
+      "name": "Brave Browser",
+      "cat": "Браузеры",
+      "desc": "Приватный браузер со встроенным блокировщиком"
+    },
+    {
+      "id": "Discord.Discord",
+      "name": "Discord",
+      "cat": "Общение",
+      "desc": "Голосовые чаты и сообщества"
+    },
+    {
+      "id": "Telegram.TelegramDesktop",
+      "name": "Telegram Desktop",
+      "cat": "Общение",
+      "desc": "Быстрый мессенджер"
+    },
+    {
+      "id": "Valve.Steam",
+      "name": "Steam",
+      "cat": "Игры",
+      "desc": "Главная игровая платформа"
+    },
+    {
+      "id": "Guru3D.Afterburner",
+      "name": "MSI Afterburner",
+      "cat": "Игры",
+      "desc": "Мониторинг FPS и разгон GPU"
+    },
+    {
+      "id": "7zip.7zip",
+      "name": "7-Zip",
+      "cat": "Утилиты",
+      "desc": "Лёгкий и быстрый архиватор"
+    },
+    {
+      "id": "VideoLAN.VLC",
+      "name": "VLC Media Player",
+      "cat": "Медиа",
+      "desc": "Всеядный видеоплеер"
+    },
+    {
+      "id": "OBSProject.OBSStudio",
+      "name": "OBS Studio",
+      "cat": "Медиа",
+      "desc": "Запись экрана и стриминг"
+    },
+    {
+      "id": "Microsoft.VisualStudioCode",
+      "name": "VS Code",
+      "cat": "Разработка",
+      "desc": "Современный редактор кода"
+    },
+    {
+      "id": "Notepad++.Notepad++",
+      "name": "Notepad++",
+      "cat": "Утилиты",
+      "desc": "Быстрый текстовый редактор"
+    },
+    {
+      "id": "Microsoft.PowerToys",
+      "name": "PowerToys",
+      "cat": "Утилиты",
+      "desc": "Набор мощных фишек от Microsoft"
+    },
+    {
+      "id": "CPUID.CPU-Z",
+      "name": "CPU-Z",
+      "cat": "Диагностика",
+      "desc": "Подробная информация о процессоре и ОЗУ"
+    },
+    {
+      "id": "CPUID.HWMonitor",
+      "name": "HWMonitor",
+      "cat": "Диагностика",
+      "desc": "Контроль температур и напряжений"
+    },
+    {
+      "id": "BitSum.ProcessLasso",
+      "name": "Process Lasso",
+      "cat": "Утилиты",
+      "desc": "Приоритеты процессов, привязка ядер и ProBalance для игр"
+    }
+  ],
+  "dns_presets": [
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "primary": "1.1.1.1",
+      "secondary": "1.0.0.1",
+      "cat": "fast",
+      "desc": "Минимальный пинг и быстрый резолвинг"
+    },
+    {
+      "id": "google",
+      "name": "Google DNS",
+      "primary": "8.8.8.8",
+      "secondary": "8.8.4.4",
+      "cat": "fast",
+      "desc": "Высокая стабильность по всему миру"
+    },
+    {
+      "id": "quad9_unsec",
+      "name": "Quad9 Unsecured",
+      "primary": "9.9.9.10",
+      "secondary": "149.112.112.10",
+      "cat": "fast",
+      "desc": "Быстрый Quad9 без фильтрации доменов"
+    },
+    {
+      "id": "gcore",
+      "name": "Gcore DNS",
+      "primary": "95.85.95.85",
+      "secondary": "2.56.220.2",
+      "cat": "fast",
+      "desc": "Европейский/СНГ anycast с низким пингом"
+    },
+    {
+      "id": "opendns",
+      "name": "OpenDNS Home",
+      "primary": "208.67.222.222",
+      "secondary": "208.67.220.220",
+      "cat": "fast",
+      "desc": "Надёжный классический DNS от Cisco"
+    },
+    {
+      "id": "level3",
+      "name": "Level3 (Lumen)",
+      "primary": "4.2.2.1",
+      "secondary": "4.2.2.2",
+      "cat": "fast",
+      "desc": "Магистральный провайдер с быстрым откликом"
+    },
+    {
+      "id": "level3_alt",
+      "name": "Level3 Secondary",
+      "primary": "4.2.2.3",
+      "secondary": "4.2.2.4",
+      "cat": "fast",
+      "desc": "Резервные узлы Level3 / Lumen"
+    },
+    {
+      "id": "verisign",
+      "name": "Verisign Public",
+      "primary": "64.6.64.6",
+      "secondary": "64.6.65.6",
+      "cat": "fast",
+      "desc": "Стабильный DNS без подмены ответов"
+    },
+    {
+      "id": "he",
+      "name": "Hurricane Electric",
+      "primary": "74.82.42.42",
+      "secondary": "74.82.42.42",
+      "cat": "fast",
+      "desc": "Крупная мировая магистральная сеть"
+    },
+    {
+      "id": "ultradns",
+      "name": "Neustar UltraDNS",
+      "primary": "156.154.70.1",
+      "secondary": "156.154.71.1",
+      "cat": "fast",
+      "desc": "Корпоративный скоростной резолвер"
+    },
+    {
+      "id": "dns_sb",
+      "name": "DNS.SB",
+      "primary": "185.222.222.222",
+      "secondary": "45.11.45.11",
+      "cat": "fast",
+      "desc": "Очень быстрый DNS в Европе и Азии"
+    },
+    {
+      "id": "controld_free",
+      "name": "Control D Free",
+      "primary": "76.76.2.0",
+      "secondary": "76.76.10.0",
+      "cat": "fast",
+      "desc": "Без фильтрации, низкая задержка"
+    },
+    {
+      "id": "controld_gaming",
+      "name": "Control D Alt",
+      "primary": "76.76.2.1",
+      "secondary": "76.76.10.1",
+      "cat": "fast",
+      "desc": "Узел Control D с базовой защитой"
+    },
+    {
+      "id": "adguard",
+      "name": "AdGuard DNS",
+      "primary": "94.140.14.14",
+      "secondary": "94.140.15.15",
+      "cat": "privacy",
+      "desc": "Блокирует рекламу и трекеры на уровне сети"
+    },
+    {
+      "id": "adguard_unfilt",
+      "name": "AdGuard Unfiltered",
+      "primary": "94.140.14.140",
+      "secondary": "94.140.14.141",
+      "cat": "privacy",
+      "desc": "AdGuard без блокировки и логирования"
+    },
+    {
+      "id": "mullvad",
+      "name": "Mullvad DNS",
+      "primary": "194.242.2.2",
+      "secondary": "194.242.2.3",
+      "cat": "privacy",
+      "desc": "Максимальная приватность, без логов"
+    },
+    {
+      "id": "mullvad_adblock",
+      "name": "Mullvad Adblock",
+      "primary": "194.242.2.4",
+      "secondary": "194.242.2.3",
+      "cat": "privacy",
+      "desc": "Приватный Mullvad + блокировка рекламы"
+    },
+    {
+      "id": "controld_ads",
+      "name": "Control D Ads",
+      "primary": "76.76.2.2",
+      "secondary": "76.76.10.2",
+      "cat": "privacy",
+      "desc": "Блокировка рекламы, трекеров и вредоносов"
+    },
+    {
+      "id": "alternate",
+      "name": "Alternate DNS",
+      "primary": "76.76.19.19",
+      "secondary": "76.223.122.150",
+      "cat": "privacy",
+      "desc": "Анти-реклама и защита от трекинга"
+    },
+    {
+      "id": "nextdns",
+      "name": "NextDNS Anycast",
+      "primary": "45.90.28.0",
+      "secondary": "45.90.30.0",
+      "cat": "privacy",
+      "desc": "Современный anycast-резолвер"
+    },
+    {
+      "id": "dnswatch",
+      "name": "DNS.WATCH",
+      "primary": "84.200.69.80",
+      "secondary": "84.200.70.40",
+      "cat": "privacy",
+      "desc": "Без цензуры и сохранения логов (Германия)"
+    },
+    {
+      "id": "uncensored",
+      "name": "UncensoredDNS",
+      "primary": "91.239.100.100",
+      "secondary": "89.233.43.71",
+      "cat": "privacy",
+      "desc": "Датский независимый DNS без фильтров"
+    },
+    {
+      "id": "libredns",
+      "name": "LibreDNS",
+      "primary": "116.202.176.26",
+      "secondary": "116.202.176.26",
+      "cat": "privacy",
+      "desc": "Некоммерческий немецкий DNS без логов"
+    },
+    {
+      "id": "dns0",
+      "name": "DNS0.eu Zero",
+      "primary": "193.110.81.0",
+      "secondary": "185.253.5.0",
+      "cat": "privacy",
+      "desc": "Европейский DNS с упором на приватность"
+    },
+    {
+      "id": "quad9",
+      "name": "Quad9 Security",
+      "primary": "9.9.9.9",
+      "secondary": "149.112.112.112",
+      "cat": "security",
+      "desc": "Защита от фишинга и вредоносных доменов"
+    },
+    {
+      "id": "cloudflare_sec",
+      "name": "Cloudflare Security",
+      "primary": "1.1.1.2",
+      "secondary": "1.0.0.2",
+      "cat": "security",
+      "desc": "Cloudflare + блокировка вирусов/фишинга"
+    },
+    {
+      "id": "cloudflare_fam",
+      "name": "Cloudflare Family",
+      "primary": "1.1.1.3",
+      "secondary": "1.0.0.3",
+      "cat": "security",
+      "desc": "Защита от вредоносов и контента 18+"
+    },
+    {
+      "id": "adguard_fam",
+      "name": "AdGuard Family",
+      "primary": "94.140.14.15",
+      "secondary": "94.140.15.16",
+      "cat": "security",
+      "desc": "Без рекламы + безопасный поиск для семьи"
+    },
+    {
+      "id": "opendns_fam",
+      "name": "OpenDNS Family",
+      "primary": "208.67.222.123",
+      "secondary": "208.67.220.123",
+      "cat": "security",
+      "desc": "Фильтр взрослого контента и фишинга"
+    },
+    {
+      "id": "cleanbrowsing_sec",
+      "name": "CleanBrowsing Security",
+      "primary": "185.228.168.9",
+      "secondary": "185.228.169.9",
+      "cat": "security",
+      "desc": "Блокировка вредоносных сайтов и фишинга"
+    },
+    {
+      "id": "cleanbrowsing_fam",
+      "name": "CleanBrowsing Family",
+      "primary": "185.228.168.168",
+      "secondary": "185.228.169.168",
+      "cat": "security",
+      "desc": "Семейный фильтр и безопасный поиск"
+    },
+    {
+      "id": "comodo",
+      "name": "Comodo Secure DNS",
+      "primary": "8.26.56.26",
+      "secondary": "8.20.247.20",
+      "cat": "security",
+      "desc": "Блокировка заражённых доменов"
+    },
+    {
+      "id": "safedns",
+      "name": "SafeDNS",
+      "primary": "195.46.39.39",
+      "secondary": "195.46.39.40",
+      "cat": "security",
+      "desc": "Защита от вредоносных ресурсов"
+    },
+    {
+      "id": "controld_family",
+      "name": "Control D Family",
+      "primary": "76.76.2.4",
+      "secondary": "76.76.10.4",
+      "cat": "security",
+      "desc": "Реклама, вредоносы и контент 18+"
+    },
+    {
+      "id": "yandex",
+      "name": "Яндекс DNS (Базовый)",
+      "primary": "77.88.8.8",
+      "secondary": "77.88.8.1",
+      "cat": "region",
+      "desc": "Низкий пинг в РФ и странах СНГ"
+    },
+    {
+      "id": "yandex_safe",
+      "name": "Яндекс Безопасный",
+      "primary": "77.88.8.88",
+      "secondary": "77.88.8.2",
+      "cat": "region",
+      "desc": "Защита от опасных сайтов (РФ/СНГ)"
+    },
+    {
+      "id": "yandex_fam",
+      "name": "Яндекс Семейный",
+      "primary": "77.88.8.7",
+      "secondary": "77.88.8.3",
+      "cat": "region",
+      "desc": "Без опасных сайтов и 18+ (РФ/СНГ)"
+    },
+    {
+      "id": "quad101",
+      "name": "Quad101 (TWNIC)",
+      "primary": "101.101.101.101",
+      "secondary": "101.102.103.104",
+      "cat": "region",
+      "desc": "Быстрый азиатский anycast DNS"
+    },
+    {
+      "id": "alidns",
+      "name": "Alibaba AliDNS",
+      "primary": "223.5.5.5",
+      "secondary": "223.6.6.6",
+      "cat": "region",
+      "desc": "Популярный DNS для Азии и Китая"
+    },
+    {
+      "id": "dnspod",
+      "name": "DNSPod (Tencent)",
+      "primary": "119.29.29.29",
+      "secondary": "182.254.116.116",
+      "cat": "region",
+      "desc": "Низкая задержка для азиатских серверов"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "flush_dns",
+      "title": "Сброс DNS и кэша сети",
+      "desc": "Выполняет ipconfig /flushdns — помогает при проблемах с сайтами и пингом.",
+      "cmd": "ipconfig /flushdns"
+    },
+    {
+      "id": "reset_network",
+      "title": "Полный сброс сетевого стека",
+      "desc": "Выполняет netsh winsock reset и netsh int ip reset (нужна перезагрузка).",
+      "cmd": "netsh winsock reset && netsh int ip reset"
+    },
+    {
+      "id": "trim_ssd",
+      "title": "Оптимизация и TRIM для SSD (C:)",
+      "desc": "Отправляет команду TRIM на системный накопитель через PowerShell.",
+      "cmd": "powershell -NoProfile -Command \"Optimize-Volume -DriveLetter C -ReTrim -Verbose\""
+    },
+    {
+      "id": "restart_explorer",
+      "title": "Перезапустить Проводник",
+      "desc": "Быстро обновляет рабочий стол и панель задач после применения твиков.",
+      "cmd": "taskkill /f /im explorer.exe && start explorer.exe"
+    },
+    {
+      "id": "sfc_scan",
+      "title": "Проверка системных файлов (SFC)",
+      "desc": "Запускает sfc /scannow в отдельном окне для восстановления повреждённых файлов Windows.",
+      "cmd": "start cmd /k \"sfc /scannow\""
+    },
+    {
+      "id": "dism_repair",
+      "title": "Восстановление образа Windows (DISM)",
+      "desc": "Запускает DISM /Online /Cleanup-Image /RestoreHealth в отдельном окне.",
+      "cmd": "start cmd /k \"DISM /Online /Cleanup-Image /RestoreHealth\""
+    }
+  ]
+}
