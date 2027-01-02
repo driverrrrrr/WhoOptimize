@@ -218,15 +218,29 @@ class GlassAPI:
             except Exception:
                 pass
 
-    def win_start_resize(self, edge: str):
+    def win_get_bounds(self):
         if not IS_WINDOWS:
-            return
-        ht_map = {
-            "w": 10, "e": 11, "n": 12, "nw": 13,
-            "ne": 14, "s": 15, "sw": 16, "se": 17
-        }
-        ht = ht_map.get(str(edge or "").lower())
-        if not ht:
+            return {"ok": False}
+        try:
+            import ctypes
+            from ctypes import wintypes
+            hwnd = ctypes.windll.user32.FindWindowW(None, "WhoOptimize")
+            if not hwnd:
+                return {"ok": False}
+            rect = wintypes.RECT()
+            ctypes.windll.user32.GetWindowRect(hwnd, ctypes.byref(rect))
+            return {
+                "ok": True,
+                "x": int(rect.left),
+                "y": int(rect.top),
+                "w": int(rect.right - rect.left),
+                "h": int(rect.bottom - rect.top),
+            }
+        except Exception:
+            return {"ok": False}
+
+    def win_set_bounds(self, x: int, y: int, w: int, h: int):
+        if not IS_WINDOWS:
             return
         try:
             import ctypes
@@ -234,9 +248,11 @@ class GlassAPI:
             hwnd = user32.FindWindowW(None, "WhoOptimize")
             if not hwnd:
                 return
-            WM_NCLBUTTONDOWN = 0x00A1
-            user32.ReleaseCapture()
-            user32.SendMessageW(hwnd, WM_NCLBUTTONDOWN, ht, 0)
+            w = max(920, int(w))
+            h = max(600, int(h))
+            SWP_NOZORDER = 0x0004
+            SWP_NOACTIVATE = 0x0010
+            user32.SetWindowPos(hwnd, 0, int(x), int(y), w, h, SWP_NOZORDER | SWP_NOACTIVATE)
         except Exception:
             pass
 
