@@ -637,6 +637,71 @@
 }
 .uninst-btn-del:hover { background: rgba(255,92,92,0.24); }
 
+
+/* settings-css */
+.set-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #CFD6E6;
+  margin: 18px 0 10px;
+  letter-spacing: 0.01em;
+}
+.set-section-title:first-child { margin-top: 4px; }
+.set-list { display: flex; flex-direction: column; gap: 10px; }
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.045) 0%, rgba(18,20,27,0.72) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: background .15s ease, border-color .15s ease;
+}
+.set-row.clickable { cursor: pointer; }
+.set-row:hover { background: rgba(220,228,244,0.075); border-color: var(--border-strong); }
+.set-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+.set-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(226,232,245,0.09);
+  border: 1px solid rgba(226,232,245,0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  color: #E2E8F5;
+}
+.set-ico svg { width: 18px; height: 18px; }
+.set-text { min-width: 0; }
+.set-title { font-size: 14px; font-weight: 650; color: var(--text); }
+.set-sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; line-height: 1.38; }
+.set-chev { color: #8A93A6; font-size: 18px; font-weight: 500; padding-left: 6px; }
+.set-badge-upd {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(108,229,152,0.14);
+  border: 1px solid rgba(108,229,152,0.40);
+  color: #9CEAB8;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* window-resize-handles-css */
+.rz-handle { position: fixed; z-index: 99999; background: transparent; user-select: none; -webkit-app-region: no-drag; }
+.rz-n  { top: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+.rz-s  { bottom: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+.rz-w  { left: 0; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+.rz-e  { right: 0; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+.rz-nw { top: 0; left: 0; width: 12px; height: 12px; cursor: nwse-resize; }
+.rz-ne { top: 0; right: 0; width: 12px; height: 12px; cursor: nesw-resize; }
+.rz-sw { bottom: 0; left: 0; width: 12px; height: 12px; cursor: nesw-resize; }
+.rz-se { bottom: 0; right: 0; width: 12px; height: 12px; cursor: nwse-resize; }
+
 </style>
 </head>
 <body>
@@ -4240,6 +4305,7 @@ const ICONS = {
   repair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>',
   tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6v6H9z"/></svg>',
   restore: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
   export: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
   sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>',
   sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>',
@@ -4270,7 +4336,8 @@ const NAV_ITEMS = [
   { id: "security", label: "Безопасность", icon: "security" },
   { id: "tools", label: "Утилиты Windows", icon: "tools" },
   { id: "restore", label: "Восстановление", icon: "restore" },
-  { id: "export", label: "Экспорт", icon: "export" }
+  { id: "export", label: "Экспорт", icon: "export" },
+  { id: "settings", label: "Настройки", icon: "settings" }
 ];
 
 function winAction(type) {
@@ -4522,6 +4589,122 @@ function renderView() {
             </div>`;
         }).join("")}
       </div>`).join("") || `<div style="padding:36px;text-align:center;color:var(--text-dim)">Ничего не найдено</div>`;
+    return;
+  }
+
+  if (activeNav === "settings") {
+    const upd = appUpdateState;
+    const s = appSettings;
+    topbar.innerHTML = `
+      <div class="topbar-row">
+        <div class="view-title">Настройки <span class="env-pill">v${s.version || "2.0"}</span></div>
+      </div>`;
+
+    content.innerHTML = `
+      <div class="set-section-title">Обновления</div>
+      <div class="set-list">
+        <div class="set-row clickable" onclick="${upd.has_update ? 'runInstallUpdate()' : 'runCheckUpdate(true)'}">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+            <div class="set-text">
+              <div class="set-title">${upd.has_update ? `Обновить до v${upd.latest}` : 'Проверить обновления'}</div>
+              <div class="set-sub">${upd.busy ? 'Проверяю GitHub Releases…' : upd.installing ? 'Скачиваю установщик WhoOptimize_Setup.exe…' : upd.has_update ? `Доступна новая версия (у вас v${s.version || "2.0"}) — нажмите, чтобы обновить` : upd.checked ? `У вас актуальная версия v${s.version || "2.0"}` : `Текущая версия v${s.version || "2.0"}`}</div>
+            </div>
+          </div>
+          ${upd.has_update ? `<span class="set-badge-upd">Обновить</span>` : `<span class="set-chev">›</span>`}
+        </div>
+
+        <div class="set-row">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <div class="set-text">
+              <div class="set-title">Уведомлять об обновлениях</div>
+              <div class="set-sub">Тихо проверять наличие новой версии при запуске программы</div>
+            </div>
+          </div>
+          <div class="switch ${s.notify_updates ? 'on' : ''}" onclick="toggleSetting('notify_updates')"></div>
+        </div>
+
+        <div class="set-row clickable" onclick="openChangelogModal()">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg></div>
+            <div class="set-text">
+              <div class="set-title">Что нового</div>
+              <div class="set-sub">История изменений · v${s.version || "2.0"}</div>
+            </div>
+          </div>
+          <span class="set-chev">›</span>
+        </div>
+      </div>
+
+      <div class="set-section-title">Система</div>
+      <div class="set-list">
+        <div class="set-row">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg></div>
+            <div class="set-text">
+              <div class="set-title">Запускать при старте Windows</div>
+              <div class="set-sub">Добавляет WhoOptimize в автозагрузку текущего пользователя</div>
+            </div>
+          </div>
+          <div class="switch ${s.auto_start ? 'on' : ''}" onclick="toggleSetting('auto_start')"></div>
+        </div>
+
+        <div class="set-row">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="18" x2="19" y2="18"/></svg></div>
+            <div class="set-text">
+              <div class="set-title">Запускать свёрнутым в трей</div>
+              <div class="set-sub">При автозапуске Windows не открывать окно поверх экрана</div>
+            </div>
+          </div>
+          <div class="switch ${s.start_minimized ? 'on' : ''}" onclick="toggleSetting('start_minimized')"></div>
+        </div>
+
+        <div class="set-row">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div>
+            <div class="set-text">
+              <div class="set-title">Оставлять в трее</div>
+              <div class="set-sub">Кнопка ✕ прячет программу в системный трей рядом с часами</div>
+            </div>
+          </div>
+          <div class="switch ${s.keep_in_tray ? 'on' : ''}" onclick="toggleSetting('keep_in_tray')"></div>
+        </div>
+      </div>
+
+      <div class="set-section-title">О программе и ссылки</div>
+      <div class="set-list">
+        <div class="set-row clickable" onclick="openExtLink('https://driverrrrrr.github.io/WhoOptimizeSite/')">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="set-text"><div class="set-title">Официальный сайт</div><div class="set-sub">driverrrrrr.github.io/WhoOptimizeSite</div></div>
+          </div>
+          <span class="set-chev">›</span>
+        </div>
+        <div class="set-row clickable" onclick="openExtLink('https://t.me/wh0amit')">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+            <div class="set-text"><div class="set-title">Telegram разработчика</div><div class="set-sub">t.me/wh0amit · новости и обновления</div></div>
+          </div>
+          <span class="set-chev">›</span>
+        </div>
+        <div class="set-row clickable" onclick="openExtLink('https://github.com/driverrrrrr/WhoOptimize')">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+            <div class="set-text"><div class="set-title">Исходный код на GitHub</div><div class="set-sub">github.com/driverrrrrr/WhoOptimize</div></div>
+          </div>
+          <span class="set-chev">›</span>
+        </div>
+        <div class="set-row clickable" onclick="openExtLink('https://www.donationalerts.com/r/whoamit')">
+          <div class="set-left">
+            <div class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="set-text"><div class="set-title">Поддержать разработку</div><div class="set-sub">DonationAlerts · бесплатно и без рекламы</div></div>
+          </div>
+          <span class="set-chev">›</span>
+        </div>
+      </div>`;
+    if (!appSettingsLoaded) loadSettings();
     return;
   }
 
@@ -6026,6 +6209,141 @@ async function openAppDir(_, pathEnc) {
   }
 }
 
+
+/* settings-js */
+let appSettings = { version: "2.0", auto_start: false, start_minimized: false, keep_in_tray: false, notify_updates: true };
+let appSettingsLoaded = false;
+let appUpdateState = { busy: false, installing: false, checked: false, has_update: false, latest: "2.0", url: "", notes: "" };
+
+async function loadSettings() {
+  if (isNative && window.pywebview && window.pywebview.api && window.pywebview.api.get_settings) {
+    try {
+      const s = await window.pywebview.api.get_settings();
+      if (s) appSettings = { ...appSettings, ...s };
+    } catch (_) {}
+  }
+  appSettingsLoaded = true;
+  if (activeNav === "settings") renderView();
+  if (appSettings.notify_updates && !appUpdateState.checked) {
+    runCheckUpdate(false);
+  }
+}
+
+async function toggleSetting(key) {
+  appSettings[key] = !appSettings[key];
+  if (isNative && window.pywebview && window.pywebview.api && window.pywebview.api.save_settings) {
+    try {
+      const res = await window.pywebview.api.save_settings({ [key]: appSettings[key] });
+      if (res && res.settings) appSettings = { ...appSettings, ...res.settings };
+    } catch (_) {}
+  }
+  toast(appSettings[key] ? "Настройка включена" : "Настройка выключена");
+  if (activeNav === "settings") renderView();
+}
+
+async function runCheckUpdate(showToast) {
+  if (appUpdateState.busy) return;
+  appUpdateState.busy = true;
+  if (activeNav === "settings") renderView();
+  try {
+    let res = { ok: true, current: appSettings.version || "2.0", latest: appSettings.version || "2.0", has_update: false, url: "", notes: "" };
+    if (isNative && window.pywebview && window.pywebview.api && window.pywebview.api.check_update) {
+      res = await window.pywebview.api.check_update();
+    } else {
+      await new Promise(r => setTimeout(r, 280));
+    }
+    appUpdateState.checked = true;
+    appUpdateState.has_update = !!(res && res.has_update);
+    appUpdateState.latest = (res && res.latest) || appSettings.version || "2.0";
+    appUpdateState.url = (res && res.url) || "";
+    appUpdateState.notes = (res && res.notes) || "";
+    if (appUpdateState.has_update) {
+      toast(`Доступна новая версия WhoOptimize v${appUpdateState.latest} — открой «Настройки»`);
+    } else if (showToast) {
+      toast(res && res.ok === false ? "Не удалось проверить обновления" : `У вас актуальная версия v${appSettings.version || "2.0"}`);
+    }
+  } catch (e) {
+    if (showToast) toast("Ошибка проверки обновлений");
+  } finally {
+    appUpdateState.busy = false;
+    if (activeNav === "settings") renderView();
+  }
+}
+
+async function runInstallUpdate() {
+  if (!appUpdateState.url || appUpdateState.installing) return;
+  appUpdateState.installing = true;
+  if (activeNav === "settings") renderView();
+  try {
+    if (isNative && window.pywebview && window.pywebview.api && window.pywebview.api.install_update) {
+      const res = await window.pywebview.api.install_update(appUpdateState.url);
+      if (!res || !res.ok) toast("Ошибка обновления: " + ((res && res.error) || "ошибка"));
+    } else {
+      toast("Превью: загрузка " + appUpdateState.url);
+    }
+  } catch (e) {
+    toast("Ошибка загрузки обновления");
+  } finally {
+    appUpdateState.installing = false;
+    if (activeNav === "settings") renderView();
+  }
+}
+
+function openExtLink(url) {
+  if (isNative && window.pywebview && window.pywebview.api && window.pywebview.api.open_external_url) {
+    window.pywebview.api.open_external_url(url);
+  } else {
+    window.open(url, "_blank", "noopener");
+  }
+}
+
+function openChangelogModal() {
+  closeReportModal();
+  const overlay = document.createElement("div");
+  overlay.id = "reportModalOverlay";
+  overlay.className = "report-modal-overlay";
+  overlay.onclick = (e) => { if (e.target === overlay) closeReportModal(); };
+  const body = appUpdateState.notes
+    ? appUpdateState.notes.replace(/</g, "&lt;").replace(/\n/g, "<br>")
+    : "• <b>Настройки и автообновления</b> — проверка новых версий с GitHub Releases и установка в 1 клик<br>• <b>Изменение размера окна</b> — теперь можно свободно тянуть окно за края и углы<br>• <b>Удаление программ</b> — мгновенный поиск (как Everything) и открытие папки<br>• <b>Тёмный установщик Inno Setup</b> — стиль обсидиан + жидкий хром<br>• <b>Умная диагностика ПК</b> и встроенное окно отчёта <b>До / После (PNG)</b><br>• <b>40 DNS</b> с параллельным UDP/TCP бенчмарком и автоподбором<br>• <b>Process Lasso</b> в установке программ через winget<br>• Исправлен баг <b>StartupApproved</b> в автозагрузке и кнопки во вкладке «Безопасность»";
+  overlay.innerHTML = `
+    <div class="report-modal" style="width:min(620px,92vw)">
+      <div class="report-modal-head">
+        <div class="report-modal-title">Что нового · WhoOptimize v${appSettings.version || "2.0"}</div>
+        <button class="report-modal-close" onclick="closeReportModal()">✕</button>
+      </div>
+      <div style="font-size:13px;line-height:1.65;color:#D6DCE8;max-height:55vh;overflow:auto;padding:4px 2px">${body}</div>
+      <div class="report-modal-actions" style="justify-content:flex-end">
+        <button class="diag-btn-primary" onclick="closeReportModal()">Понятно</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+
+setTimeout(() => { if (!appSettingsLoaded) loadSettings(); }, 1200);
+
+
+/* window-resize-handles-js */
+document.addEventListener("mousedown", (e) => {
+  const el = e.target && e.target.closest ? e.target.closest(".rz-handle") : null;
+  if (!el || e.button !== 0) return;
+  const edge = el.getAttribute("data-edge");
+  if (edge && isNative && window.pywebview && window.pywebview.api && window.pywebview.api.win_start_resize) {
+    e.preventDefault();
+    window.pywebview.api.win_start_resize(edge);
+  }
+}, true);
+
 </script>
+
+<div class="rz-handle rz-n"  data-edge="n"></div>
+<div class="rz-handle rz-s"  data-edge="s"></div>
+<div class="rz-handle rz-w"  data-edge="w"></div>
+<div class="rz-handle rz-e"  data-edge="e"></div>
+<div class="rz-handle rz-nw" data-edge="nw"></div>
+<div class="rz-handle rz-ne" data-edge="ne"></div>
+<div class="rz-handle rz-sw" data-edge="sw"></div>
+<div class="rz-handle rz-se" data-edge="se"></div>
+
 </body>
 </html>
