@@ -218,12 +218,42 @@ class GlassAPI:
             except Exception:
                 pass
 
+    def win_start_resize(self, edge: str):
+        if not IS_WINDOWS:
+            return
+        ht_map = {
+            "w": 10, "e": 11, "n": 12, "nw": 13,
+            "ne": 14, "s": 15, "sw": 16, "se": 17
+        }
+        ht = ht_map.get(str(edge or "").lower())
+        if not ht:
+            return
+        try:
+            import ctypes
+            user32 = ctypes.windll.user32
+            hwnd = user32.FindWindowW(None, "WhoOptimize")
+            if not hwnd:
+                return
+            WM_NCLBUTTONDOWN = 0x00A1
+            user32.ReleaseCapture()
+            user32.SendMessageW(hwnd, WM_NCLBUTTONDOWN, ht, 0)
+        except Exception:
+            pass
+
     def win_close(self):
-        if _WINDOW is not None:
+        if _WINDOW is None:
+            return
+        try:
+            s = _load_settings()
+            if s.get("keep_in_tray") and _hide_to_tray():
+                return
+            _stop_tray()
+            _WINDOW.destroy()
+        except Exception:
             try:
                 _WINDOW.destroy()
             except Exception:
-                os._exit(0)
+                pass
 
     def get_bootstrap(self):
         track_event('app_open')
@@ -1378,6 +1408,88 @@ def _parse_ver(v: str):
     nums = re.findall(r"\d+", str(v or ""))
     return tuple(int(x) for x in nums[:4]) if nums else (0,)
 
+
+_TRAY_ICON = None
+_TRAY_READY = False
+
+def _show_from_tray(icon=None, item=None):
+    if _WINDOW is None:
+        return
+    try:
+        _WINDOW.show()
+        _WINDOW.restore()
+    except Exception:
+        pass
+    try:
+        if IS_WINDOWS:
+            import ctypes
+            hwnd = ctypes.windll.user32.FindWindowW(None, "WhoOptimize")
+            if hwnd:
+                ctypes.windll.user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+                ctypes.windll.user32.SetForegroundWindow(hwnd)
+    except Exception:
+        pass
+
+def _quit_from_tray(icon=None, item=None):
+    _stop_tray()
+    if _WINDOW is not None:
+        try:
+            _WINDOW.destroy()
+        except Exception:
+            pass
+    os._exit(0)
+
+def _stop_tray():
+    global _TRAY_ICON, _TRAY_READY
+    if _TRAY_ICON is not None:
+        try:
+            _TRAY_ICON.stop()
+        except Exception:
+            pass
+        _TRAY_ICON = None
+        _TRAY_READY = False
+
+def _ensure_tray():
+    global _TRAY_ICON, _TRAY_READY
+    if not IS_WINDOWS:
+        return False
+    if _TRAY_READY and _TRAY_ICON is not None:
+        return True
+    try:
+        import threading, pystray
+        from PIL import Image
+        ico = APP_DIR / "app.ico"
+        if ico.exists():
+            img = Image.open(str(ico)).convert("RGBA")
+        else:
+            img = Image.new("RGBA", (64, 64), (20, 22, 28, 255))
+        menu = pystray.Menu(
+            pystray.MenuItem("Открыть WhoOptimize", _show_from_tray, default=True),
+            pystray.MenuItem("Выход", _quit_from_tray),
+        )
+        _TRAY_ICON = pystray.Icon("WhoOptimize", img, "WhoOptimize 2.0", menu)
+        t = threading.Thread(target=_TRAY_ICON.run, daemon=True)
+        t.start()
+        _TRAY_READY = True
+        return True
+    except Exception:
+        return False
+
+def _hide_to_tray():
+    if _WINDOW is None:
+        return False
+    if _ensure_tray():
+        try:
+            _WINDOW.hide()
+            return True
+        except Exception:
+            pass
+    try:
+        _WINDOW.minimize()
+        return True
+    except Exception:
+        return False
+
 def _enable_native_resize():
     if not IS_WINDOWS:
         return
@@ -1400,11 +1512,11 @@ def _enable_native_resize():
                 if new_style != style:
                     user32.SetWindowLongW(hwnd, GWL_STYLE, new_style)
                     user32.SetWindowPos(hwnd, 0, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED)
-                if "--minimized" in sys.argv and _WINDOW is not None:
-                    try:
-                        _WINDOW.minimize()
-                    except Exception:
-                        pass
+                s0 = _load_settings()
+                if s0.get("keep_in_tray") or s0.get("start_minimized") or "--minimized" in sys.argv:
+                    _ensure_tray()
+                if ("--minimized" in sys.argv or s0.get("start_minimized")) and _WINDOW is not None:
+                    _hide_to_tray()
                 break
             time.sleep(0.15)
     except Exception:
